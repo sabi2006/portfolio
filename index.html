@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Sabi Ahamed J</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Ovo&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS V3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ["Outfit", "sans-serif"],
+                        ove: ["Ovo", "serif"],
+                    },
+                    colors: {
+                        'theme-dark': '#11001f',
+                        'light': '#fcf4ff',
+                        'dark': '#2a004a',
+                    },
+                    boxShadow: {
+                        'black': '4px 4px 0 #000',
+                        'white': '0px 1px 1px #fff',
+                    },
+                    gridTemplateColumns: {
+                        'auto': 'repeat(auto-fit, minmax(200px, 1fr))',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 6s linear infinite',
+                    },
+                    backgroundImage: {
+                        // Fixed background image paths and alignment
+                        'footer-bg-color': "url('https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=2029&auto=format&fit=crop&ixlib=rb-4.0.3')",
+                        'work-1': "url('chatbot.jpg')",
+                        'work-2': "url('shoppy.jpg')",
+                        'work-3': "url('https://images.unsplash.com/photo-1560518883-ce09059ee971?q=80&w=2073&auto=format&fit=crop&ixlib=rb-4.0.3')", // Real Estate
+                        'work-4': "url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3')", // Blog
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* Custom scrollbar for Webkit browsers */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #b820e6;
+                border-radius: 4px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #9a1cb0;
+            }
+
+            /* Contact section gradient background */
+            .contact-gradient {
+                background: linear-gradient(135deg, #4F46E5, #9333EA);
+            }
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden font-outfit leading-8 bg-white dark:bg-theme-dark dark:text-white">
+    
+    <!-- Background Image (Subtle Gradient) - Fixed alignment and responsiveness -->
+    <div class="fixed inset-0 -z-10 bg-white">
+        <!-- Image is now a background property for better control -->
+    </div>
+
+    <nav class="w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300" id="navBar">
+        <a href="#top" class="cursor-pointer mr-14">
+            <span class="font-ove text-3xl font-bold text-gray-800 dark:text-white">Sabi<span class="text-purple-600">.</span></span>
+        </a>
+
+        <ul id="navLinks" class="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 bg-white/50 shadow-sm font-ove dark:border dark:border-white/50 dark:bg-transparent transition duration-300">
+            <li><a href="#top" class="hover:text-purple-600 duration-300">Home</a></li>
+            <li><a href="#about" class="hover:text-purple-600 duration-300">About me</a></li>
+            <li><a href="#services" class="hover:text-purple-600 duration-300">Services</a></li>
+            <li><a href="#work" class="hover:text-purple-600 duration-300">My Work</a></li>
+            <li><a href="#contact" class="hover:text-purple-600 duration-300">Contact me</a></li>
+        </ul>
+
+        <div class="flex items-center gap-4">
+            <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-dark/50 duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 dark:hidden">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 hidden dark:block text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                  </svg>
+            </button>
+
+            <a href="#contact" class="hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 font-ove dark:border-white/50 hover:bg-gray-100 dark:hover:bg-dark/50 duration-300">
+                Contact
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3 h-3 -rotate-45 dark:hidden">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3 h-3 -rotate-45 hidden dark:block text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+
+            <button class="block md:hidden ml-3" onclick="openMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 dark:text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- mobile menu -->
+        <ul id="sideMenu" class="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 font-ove dark:bg-dark dark:text-white shadow-2xl">
+            <div class="absolute right-6 top-6 p-2 cursor-pointer" onclick="closeMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 dark:text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </div>
+            <li><a href="#top" onclick="closeMenu()" class="hover:text-purple-600">Home</a></li>
+            <li><a href="#about" onclick="closeMenu()" class="hover:text-purple-600">About me</a></li>
+            <li><a href="#services" onclick="closeMenu()" class="hover:text-purple-600">Services</a></li>
+            <li><a href="#work" onclick="closeMenu()" class="hover:text-purple-600">My Work</a></li>
+            <li><a href="#contact" onclick="closeMenu()" class="hover:text-purple-600">Contact me</a></li>
+        </ul>
+    </nav>
+
+    <!-- header -->
+    <div class="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4" id="top">
+        <!-- Profile Image -->
+        <img src="profile.jpg" alt="Sabi Ahamed J" class="rounded-full w-32 h-32 object-cover shadow-lg">
+        <h3 class="flex items-center gap-2 text-xl md:text-2xl font-ove">
+            Hi! I'm Sabi Ahamed J
+            <span class="text-2xl">👋</span>
+        </h3>
+        <h1 class="text-3xl sm:text-6xl lg:text-[66px] font-ove leading-tight">Full Stack Web Developer</h1>
+        <p class="max-w-2xl mx-auto font-ove">B.Tech IT student with a passion for building scalable web applications and AI-driven solutions.</p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 mt-4">
+            <a href="#contact" class="px-10 py-3 border rounded-full bg-gradient-to-r from-[#b820e6] to-[#da7d20] text-white flex items-center gap-2 dark:border-transparent hover:scale-105 duration-300 transition-transform">
+                contact me
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+            <a href='resume.pdf' download class="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white dark:text-black hover:bg-gray-100 duration-300 transition-colors">
+                my resume
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- about me -->
+    <div id="about" class="w-full px-[12%] py-10 scroll-mt-20">
+        <h4 class="text-center mb-2 text-lg font-ove">Introduction</h4>
+        <h2 class="text-center text-5xl font-ove">About me</h2>
+
+        <div class="flex w-full flex-col lg:flex-row items-center justify-between gap-20 my-20">
+            <div class="max-w-max mx-auto relative">
+                <!-- About Image -->
+                <img src="full.jpg" alt="" class="w-64 sm:w-80 rounded-3xl max-w-none shadow-xl object-cover">
+                <div class="bg-white dark:bg-dark w-1/2 aspect-square absolute right-0 bottom-0 rounded-full translate-x-1/4 translate-y-1/3 shadow-[0_4px_55px_rgba(149,0,162,0.15)] flex items-center justify-center overflow-hidden">
+                    <img src="https://placehold.co/200x200/transparent/transparent?text=+" alt="" class="w-full animate-spin-slow opacity-80 absolute" style="background: repeating-conic-gradient(from 0deg, #b820e6 0deg 20deg, transparent 20deg 40deg);">
+                     <div class="absolute inset-2 bg-white dark:bg-dark rounded-full flex items-center justify-center">
+                         <span class="text-4xl">💻</span>
+                     </div>
+                </div>
+            </div>
+            <div class="flex-1">
+                <p class="mb-10 max-w-2xl font-ove text-gray-600 dark:text-white/80">I am a Full Stack Web Developer, skilled in building scalable, high-performance web applications with a strong foundation in frontend and backend development. I focus on writing clean, efficient code and crafting seamless user experiences.</p>
+
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+                    <li class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-light hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-dark/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 mt-3 text-gray-700 dark:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                        </svg>
+                        <h3 class="my-4 font-semibold text-gray-700 dark:text-white">Languages</h3>
+                        <p class="text-gray-600 text-sm dark:text-white/80">HTML, CSS, JavaScript, Python, Java</p>
+                    </li>
+                    <li class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-dark/50">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 mt-3 text-gray-700 dark:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.57 50.57 0 0 0-2.658-.813A59.905 59.905 0 0 1 12 3.493a59.902 59.902 0 0 1 10.499 5.532c-.975.388-1.99.744-3.034 1.068h-6.394" />
+                          </svg>
+                        <h3 class="my-4 font-semibold text-gray-700 dark:text-white">Education</h3>
+                        <p class="text-gray-600 text-sm dark:text-white/80">B.Tech Information Technology</p>
+                    </li>
+                    <li class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-dark/50">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 mt-3 text-gray-700 dark:text-white">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+                          </svg>
+                        <h3 class="my-4 font-semibold text-gray-700 dark:text-white">Projects</h3>
+                        <p class="text-gray-600 text-sm dark:text-white/80">AI PDF Chatbot, Smart Shopping</p>
+                    </li>
+                </ul>
+
+                <h4 class="my-6 text-gray-700 font-ove dark:text-white/80">Frameworks, Libraries & Others:</h4>
+                <ul class="flex items-center gap-3 sm:gap-5 flex-wrap">
+                    <!-- Tech stack logos -->
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="Flask">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg" alt="Flask" class="w-8 h-8">
+                    </li>
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="Fast API">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg" alt="FastAPI" class="w-8 h-8">
+                    </li>
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="Pandas">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" alt="Pandas" class="w-8 h-8">
+                    </li>
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="NumPy">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg" alt="NumPy" class="w-8 h-8">
+                    </li>
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="MySQL">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" class="w-8 h-8">
+                    </li>
+                    <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="SQLite">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg" alt="SQLite" class="w-8 h-8">
+                    </li>
+                </ul>
+
+                <h4 class="my-6 text-gray-700 font-ove dark:text-white/80">Tools:</h4>
+                <ul class="flex items-center gap-3 sm:gap-5 flex-wrap">
+                     <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="VS Code">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="VSCode" class="w-8 h-8">
+                    </li>
+                     <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="Git">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" class="w-8 h-8">
+                    </li>
+                     <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="GitHub">
+                        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="Github" class="w-8 h-8 dark:invert">
+                    </li>
+                     <li class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500 bg-white dark:bg-white/10" title="Postman">
+                        <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" class="w-8 h-8">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- services -->
+    <div id="services" class="w-full px-[12%] py-10 scroll-mt-20 bg-gray-50 dark:bg-dark/20">
+        <h4 class="text-center mb-2 text-lg font-ove">What I offer</h4>
+        <h2 class="text-center text-5xl font-ove">My services</h2>
+        <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ove text-gray-600 dark:text-white/80">I am a Full Stack Web Developer, specializing in scalable, high-performance web applications. With expertise in frontend and backend development, I write clean, efficient code to deliver seamless user experiences.</p>
+
+        <div class="grid grid-cols-auto gap-6 my-10">
+            <div class="border border-gray-400 rounded-lg px-8 py-12 hover:shadow-black cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 dark:hover:bg-dark dark:hover:shadow-white bg-white dark:bg-dark/40">
+                 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg" alt="Flask" class="w-10 mb-4">
+                <h3 class="text-lg my-4 text-gray-700 dark:text-white font-semibold">Backend Development</h3>
+                <p class="text-sm text-gray-600 leading-6 dark:text-white/80">Developing scalable servers with Flask & FastAPI, handling authentication, security, and seamless database interactions.</p>
+            </div>
+            <div class="border border-gray-400 rounded-lg px-8 py-12 hover:shadow-black cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 dark:hover:bg-dark dark:hover:shadow-white bg-white dark:bg-dark/40">
+                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" class="w-10 mb-4">
+                <h3 class="text-lg my-4 text-gray-700 dark:text-white font-semibold">AI-Powered Applications</h3>
+                <p class="text-sm text-gray-600 leading-6 dark:text-white/80">Building AI-driven solutions using Python libraries like Pandas, NumPy, and Langchain for intelligent web applications.</p>
+            </div>
+            <div class="border border-gray-400 rounded-lg px-8 py-12 hover:shadow-black cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 dark:hover:bg-dark dark:hover:shadow-white bg-white dark:bg-dark/40">
+                 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" class="w-10 mb-4">
+                <h3 class="text-lg my-4 text-gray-700 dark:text-white font-semibold">Database Management</h3>
+                <p class="text-sm text-gray-600 leading-6 dark:text-white/80">Designing efficient schemas with MySQL and SQLite, ensuring data integrity, scalability, and optimized queries for performance.</p>
+            </div>
+            <div class="border border-gray-400 rounded-lg px-8 py-12 hover:shadow-black cursor-pointer hover:bg-[#fcf4ff] hover:-translate-y-1 duration-500 dark:hover:bg-dark dark:hover:shadow-white bg-white dark:bg-dark/40">
+                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 mb-4 text-purple-600">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                  </svg>
+                <h3 class="text-lg my-4 text-gray-700 dark:text-white font-semibold">API Development</h3>
+                <p class="text-sm text-gray-600 leading-6 dark:text-white/80">Creating RESTful API with Flask and FastAPI for secure client-server communication, managing third-party integrations and authentication.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- my work -->
+    <div id="work" class="w-full px-[12%] py-10 scroll-mt-20">
+        <h4 class="text-center mb-2 text-lg font-ove">My portfolio</h4>
+        <h2 class="text-center text-5xl font-ove">My latest work</h2>
+        <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ove text-gray-600 dark:text-white/80">Welcome to my portfolio! Explore a collection of projects showcasing my expertise in web development.</p>
+
+        <div class="grid grid-cols-auto my-10 gap-5 dark:text-black">
+            <!-- Work Items using real BG images -->
+            <div class="aspect-square bg-work-1 bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group overflow-hidden">
+                <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7 shadow-lg">
+                    <div>
+                        <h2 class="font-semibold">AI PDF Chatbot</h2>
+                        <p class="text-sm text-gray-700">AI Web App</p>
+                    </div>
+                    <div class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition-colors duration-300">
+                         <svg xmlns="chatbot.jpg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="aspect-square bg-work-2 bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group overflow-hidden">
+                <div class="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7 shadow-lg">
+                    <div>
+                        <h2 class="font-semibold">Smart Shopping</h2>
+                        <p class="text-sm text-gray-700">Flask Web App</p>
+                    </div>
+                    <div class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition-colors duration-300">
+                        <svg xmlns="shoppy.jpg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- contact -->
+    <div id="contact" class="w-full px-[12%] py-10 scroll-mt-20 bg-gray-50 dark:bg-dark/20">
+         <!-- Overlay to make text readable on bg image if needed -->
+        <div class="absolute inset-0 bg-white/90 dark:bg-transparent -z-10 dark:hidden"></div>
+        <h4 class="text-center mb-2 text-lg font-ove relative z-10">Connect with me</h4>
+        <h2 class="text-center text-5xl font-ove relative z-10">Get in touch</h2>
+        <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ove text-gray-600 dark:text-white/80 relative z-10">I'd love to hear from you! If you have any questions, comments or feedback, please use the form below.</p>
+
+        <form action="https://api.web3forms.com/submit" method="post" class="max-w-2xl mx-auto relative z-10">
+            <input type="hidden" name="access_key" value="f9cc64d3-10b1-43cd-b3eb-1a0ef5670f67">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 mb-8">
+                <input type="text" placeholder="Enter your name" class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-dark/30 dark:border-white/90 focus:border-purple-500 dark:focus:border-purple-400 transition duration-300" required name="name">
+                <input type="email" placeholder="Enter your email" class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-dark/30 dark:border-white/90 focus:border-purple-500 dark:focus:border-purple-400 transition duration-300" required name="email">
+            </div>
+            <textarea rows="6" placeholder="Enter your message" class="w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6 dark:bg-dark/30 dark:border-white/90 focus:border-purple-500 dark:focus:border-purple-400 transition duration-300" required name="message"></textarea>
+            <button type="submit" class="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-dark transition-colors">
+                Submit now
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- footer -->
+    <div class="mt-20 bg-gray-50 dark:bg-dark/20 py-10">
+        <div class="text-center">
+            <div class="mb-6">
+                 <span class="font-ove text-4xl font-bold text-gray-800 dark:text-white">Sabi<span class="text-purple-600">.</span></span>
+            </div>
+            <div class="w-max flex items-center gap-2 mx-auto text-gray-600 dark:text-white/80">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                </svg>
+                sabiahamedj23it@psnacet.edu.in
+            </div>
+            <div class="w-max flex items-center gap-2 mx-auto text-gray-600 dark:text-white/80 mt-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                </svg>
+                +91 9500959183
+            </div>
+        </div>
+        <div class="text-center sm:flex items-center justify-between border-t border-gray-300 dark:border-gray-700 mx-[10%] mt-12 py-6 text-gray-600 dark:text-white/60">
+            <p>© 2025 Sabi Ahamed J. All rights reserved.</p>
+            <ul class="flex items-center gap-10 justify-center mt-4 sm:mt-0">
+                <li><a href="https://github.com/SabiAhamedJ" target="_blank" class="hover:text-purple-600 transition duration-300">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/sabi-ahamed-j-it" target="_blank" class="hover:text-purple-600 transition duration-300">LinkedIn</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript -->
+    <script>
+        const sideMenu = document.querySelector("#sideMenu");
+        const navBar = document.querySelector("#navBar");
+        const navLinks = document.querySelector("#navLinks");
+
+        function openMenu() {
+            sideMenu.style.transform = "translateX(0)";
+            sideMenu.style.right = "0";
+        }
+
+        function closeMenu() {
+            sideMenu.style.transform = "translateX(100%)";
+        }
+
+        closeMenu();
+
+        window.addEventListener("scroll", () => {
+            if (scrollY > 50) {
+                navBar.classList.add(
+                    "bg-white/50",
+                    "backdrop-blur-lg",
+                    "shadow-sm",
+                    "dark:bg-theme-dark/50",
+                    "dark:shadow-white/10"
+                );
+                navLinks.classList.remove(
+                    "bg-white/50",
+                    "shadow-sm",
+                    "dark:border",
+                    "dark:border-white/50",
+                    "dark:bg-transparent"
+                );
+            } else {
+                navBar.classList.remove(
+                    "bg-white/50",
+                    "backdrop-blur-lg",
+                    "shadow-sm",
+                    "dark:bg-theme-dark/50",
+                    "dark:shadow-white/10"
+                );
+                navLinks.classList.add(
+                    "bg-white/50",
+                    "shadow-sm",
+                    "dark:border",
+                    "dark:border-white/50",
+                    "dark:bg-transparent"
+                );
+            }
+        });
+
+        // Function to check if localStorage is available
+        function isLocalStorageAvailable() {
+            try {
+                const test = '__storage_test__';
+                localStorage.setItem(test, test);
+                localStorage.removeItem(test);
+                return true;
+            } catch(e) {
+                return false;
+            }
+        }
+
+        // Initialize theme based on localStorage or system preference
+        if (isLocalStorageAvailable()) {
+            // Use localStorage if available
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } else {
+            // Fallback: check system preference if localStorage isn't available
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle("dark");
+            if (isLocalStorageAvailable()) {
+                if (document.documentElement.classList.contains("dark")) {
+                    localStorage.theme = "dark";
+                } else {
+                    localStorage.theme = "light";
+                }
+            }
+            // If localStorage isn't available, the theme will reset on page reload
+        }
+    </script>
+</body>
+</html>
+
